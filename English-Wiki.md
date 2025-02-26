@@ -1,4 +1,5 @@
-# Cross-Compilation Overview
+# Raspberry Pi Cross‐Compilation
+## Cross-Compilation Overview
 In this project, we use cross-compilation for development. Cross-compilation refers to the process of compiling code on one platform (such as an Ubuntu system) to generate binary files that are intended to run on a different platform (such as a Raspberry Pi). Unlike traditional local compilation, where the code is compiled and executed on the same system, cross-compilation uses a toolchain that targets the architecture of the Raspberry Pi, producing binaries that can be run on the target device.
 
 Due to the limited hardware performance of the Raspberry Pi, compiling code directly on the device can be slow, especially for large projects. By cross-compiling on a more powerful Ubuntu system, we can significantly speed up the compilation process, saving development time. Raspberry Pi and the development platform (Ubuntu) may have different system environments and library versions. Cross-compiling ensures that the binary produced on the development machine will use consistent libraries and dependencies that match the target platform, reducing runtime errors.
