@@ -61,6 +61,3 @@ wsl
 
 首先，下载并安装 [VS Code](https://code.visualstudio.com/download)，并在 VS Code 中安装以下几款插件：
 
-- 插件名称1
-- 插件名称2
-- 插件名称3
