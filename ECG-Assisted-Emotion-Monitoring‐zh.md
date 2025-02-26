@@ -12,4 +12,4 @@
 
 如果使用的是 Windows 系统，则推荐使用 VS Code + WSL (Windows Subsystem Linux)。
 
-##### VS Code 的环境搭建
+#### VS Code 的环境搭建
