@@ -1,1 +1,6 @@
-Raspberry Pi Cross-compilation
+# Cross-Compilation Overview
+In this project, we use cross-compilation for development. Cross-compilation refers to the process of compiling code on one platform (such as an Ubuntu system) to generate binary files that are intended to run on a different platform (such as a Raspberry Pi). Unlike traditional local compilation, where the code is compiled and executed on the same system, cross-compilation uses a toolchain that targets the architecture of the Raspberry Pi, producing binaries that can be run on the target device.
+
+Due to the limited hardware performance of the Raspberry Pi, compiling code directly on the device can be slow, especially for large projects. By cross-compiling on a more powerful Ubuntu system, we can significantly speed up the compilation process, saving development time. Raspberry Pi and the development platform (Ubuntu) may have different system environments and library versions. Cross-compiling ensures that the binary produced on the development machine will use consistent libraries and dependencies that match the target platform, reducing runtime errors.
+
+We have set up a cross-compilation environment on Ubuntu 24.04 to build binaries that are compatible with Raspberry Pi OS. This allows us to avoid the performance bottlenecks of compiling directly on the Raspberry Pi, while also simplifying the management of the project's development and build process. The cross-compilation toolchain using to support Raspberry Pi’s architecture by `gcc-aarch64-linux-gnu` and `g++-aarch64-linux-gnu`
