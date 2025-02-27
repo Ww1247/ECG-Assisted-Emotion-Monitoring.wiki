@@ -32,8 +32,8 @@ wsl --install
 > ```powershell
 > dism.exe /online /enable-feature /featurename:Microsoft-Hyper-V-All /all /norestart
 > ```
+> 执行完上述命令后，重启计算机以完成设置。
 
-执行完上述命令后，重启计算机以完成设置。
 
 ### 安装 Ubuntu 发行版本
 
