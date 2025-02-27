@@ -17,7 +17,7 @@
 1. Windows (VS Code) + WSL (Ubuntu)
 2. 直接在 Ubuntu 系统中使用 VS Code 进行开发
 
-对于使用 Windows 操作系统的用户，推荐采用 VS Code + WSL (Ubuntu) 的组合。WSL（Windows Subsystem for Linux）是一个为 Windows 提供 Linux 子系统的功能，可以完整运行 Ubuntu，并且具备 Ubuntu 的所有核心功能。VS Code 是一款功能强大的集成开发环境（IDE），支持 Windows 和 Ubuntu 系统，并且被广泛推荐作为开发工具。该 IDE 提供了丰富的插件支持，其中包括终端功能和远程连接插件，使其成为在两种操作系统下的开发首选。在我们的项目中倾向于使用第一种方案，这种方案能够节省掉我们重新安装和配置 Ubuntu 系统的时间和精力。
+<br>对于使用 Windows 操作系统的用户，推荐采用 VS Code + WSL (Ubuntu) 的组合。WSL（Windows Subsystem for Linux）是一个为 Windows 提供 Linux 子系统的功能，可以完整运行 Ubuntu，并且具备 Ubuntu 的所有核心功能。VS Code 是一款功能强大的集成开发环境（IDE），支持 Windows 和 Ubuntu 系统，并且被广泛推荐作为开发工具。该 IDE 提供了丰富的插件支持，其中包括终端功能和远程连接插件，使其成为在两种操作系统下的开发首选。在我们的项目中倾向于使用第一种方案，这种方案能够节省掉我们重新安装和配置 Ubuntu 系统的时间和精力。
 
 ### WSL 的安装
 
@@ -38,26 +38,71 @@ wsl --install
 ### 安装 Ubuntu 发行版本
 
 使用以下命令列出所有可用的发行版
+
 ```powershell
 wsl --list --online
 ```
 
 执行以下命令来安装最新版本的 Ubuntu-24.04
+
 ```powershell
 wsl --install -d Ubuntu-24.04
 ```
+
 安装完成后，可以通过指令运行 Ubuntu
+
 ```powershell
 wsl
 ```
+
 或者直接在开始菜单中搜索并打开 Ubuntu。在首次启动时，Ubuntu 会要求你创建一个 Ubuntu 用户，并设置密码。
 
 > [!CAUTION]  
 > 创建 Ubuntu 用户的步骤很重要，如果不创建用户和密码，系统将以 `root` 权限运行 Ubuntu，在这个权限下，你可以直接访问所有的底层文件，这将导致难以对用户文件进行管理。
 
+### 配置 WSL 2 （可选，推荐）
 
+WSL 2 提供更好的性能和兼容性，支持 Linux 内核。你可以选择将 WSL 版本设置为 2。
+
+执行以下命令来将 WSL 的默认版本设置为 2
+
+```powershell
+wsl --set-default-version 2
+```
+
+如果你之前安装的是 WSL 1 版本的 Ubuntu，可以通过以下命令将其升级为 WSL 2：
+
+```powershell
+wsl --set-version Ubuntu-22.04 2
+```
 
 ### VS Code 的环境搭建
 
 首先，下载并安装 [VS Code](https://code.visualstudio.com/download)，并在 VS Code 中安装以下几款插件：
 
+- C++
+- CMake
+
+## Ubuntu 配置
+
+通过指令运行
+
+```powershell
+wsl
+```
+
+进入 Ubuntu-24.04 子系统，并安装 Ubuntu-24.04 开发所需要的库：
+
+```bash
+sudo add-apt-repository universe
+
+sudo apt update
+sudo apt upgrade
+
+sudo apt-get install build-essential cmake
+sudo apt-get install gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf # 可选 arm 编译器
+sudo apt-get install gcc-aarch64-linux-gnu g++-aarch64-linux-gnu
+sudo apt-get install qtcreator net-tools
+sudo apt-get install qt5-qmake qtbase5-dev
+sudo apt-get install qtbase5-dev-tools qtconnectivity5-dev
+```
