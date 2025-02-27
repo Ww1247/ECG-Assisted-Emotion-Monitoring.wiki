@@ -98,7 +98,7 @@ sudo apt update
 sudo apt upgrade
 
 sudo apt-get install build-essential cmake
-sudo apt-get install gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf # 可选 arm 编译器
+sudo apt-get install gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf # Optional ARM compiler
 sudo apt-get install gcc-aarch64-linux-gnu g++-aarch64-linux-gnu
 sudo apt-get install qtcreator net-tools
 sudo apt-get install qt5-qmake qtbase5-dev
